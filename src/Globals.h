@@ -16,6 +16,8 @@ extern bool SHOW_FPS;
 extern bool CENTER_DOT;
 extern bool GRAPHICS;
 
+extern bool USE_OLD_PIECE_GENERATION;
+
 extern int PROGRESS;
 
 extern int MODE;

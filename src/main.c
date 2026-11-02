@@ -11,6 +11,8 @@ bool SHOW_FPS = true;
 bool CENTER_DOT = true;
 bool GRAPHICS = true;
 
+bool USE_OLD_PIECE_GENERATION = false;
+
 int PROGRESS = FIRST_NUMERICAL_SIZE;
 
 int MODE = 0;
@@ -35,10 +37,22 @@ int main(int argc, char *argv[]) {
 	(void)argc;
 	(void)argv;
 
-	// Start dedicated server if "--server" launch argument is given
 	if (argc > 1)
-		if (SDL_strcmp(argv[1], "--server") == 0)
-			return startDedicatedServer(argc - 1, &argv[1]);
+	{
+
+		for (int i = 1; i < argc; i++)
+		{
+			
+			// Start dedicated server if "--server" launch argument is given
+			if (SDL_strcmp(argv[1], "--server") == 0)
+				return startDedicatedServer(argc - 1, &argv[1]);
+			// Use the old piece generation if "--old_piece_generation" launch argument is given
+			else if (SDL_strcmp(argv[1], "--old_piece_generation") == 0)
+				USE_OLD_PIECE_GENERATION = true;
+			
+		}
+		
+	}
 
 	//Initialize SDL stuff
     if( SDL_Init( SDL_INIT_VIDEO ) < 0) {

@@ -550,8 +550,12 @@ piece* generateGamePiece(unsigned short size)
 
 				}
 
-				//If we are not making a straight-line piece, make this piece more random
-				Piece = makePieceMoreRandom(Piece);
+				//If we are not making a straight-line piece, make this piece more random, but only if we are not using
+				//the old piece generation algorithm
+				if (USE_OLD_PIECE_GENERATION == false)
+					Piece = makePieceMoreRandom(Piece);
+				else
+					printf("test\n");
 
 			}
 
